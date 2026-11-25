@@ -4,6 +4,8 @@ A player can revisit a chapter and trigger its completion signal again. This sma
 
 To run the demo, clone this repository or extract the standalone demo ZIP. In the Godot Project Manager choose **Import**, select the folder containing `project.godot`, choose **Import & Edit**, then press **F5**. Click **Complete archive** twice and **Complete dispatch** once. The counter ends at **2 chapter receipts and 1 route key granted**. Choose **Simulate save and reload** to check the reward count stays at one. With the add-on ZIP, extract `addons/chapter_receipts/` into your project. Open `example/demo.tscn` in that folder and press **F6**. No editor plugin activation, autoload or network access is needed.
 
+![Chapter Receipts example showing the archive and dispatch controls](demo-screenshot.png)
+
 ## Use a receipt book
 
 Attach `receipt_book.gd` to a Node that outlives your individual chapters. Connect your chapter to the book and listen to the signals you need.
@@ -28,7 +30,10 @@ Save `snapshot()` with your host’s game state and pass the decoded dictionary 
 
 MIT licensed. Pulsar Assets used OpenAI Codex to write and test the code and documentation. The demo uses only Godot’s standard controls. There is no artwork or runtime dependency from a commercial pack in this release.
 
-
 ## Play the scenes
 
-Try the [three free browser demos](https://pulsar-assets.itch.io/meridian-night-mail?utm_source=github&utm_medium=readme&utm_campaign=chapter_receipts) that inspired the chapter handoffs. The game art and the paid adventure kits are sold separately.
+These three free browser demos show the kinds of chapter events you can connect to the receipt book. The commercial game art and kits are available separately.
+
+- **The Paper Leviathan.** Crank the paper theatre until the whale surfaces. [Play the demo](https://pulsar-assets.itch.io/paper-leviathan?utm_source=github&utm_medium=readme&utm_campaign=chapter_receipts)
+- **Vesper Glass.** Restore a stained-glass moth by turning its three rings. [Play the demo](https://pulsar-assets.itch.io/vesper-glass?utm_source=github&utm_medium=readme&utm_campaign=chapter_receipts)
+- **Dead Air Postcards.** Tune to 6.570 MHz to receive a photograph from a flooded station. [Play the demo](https://pulsar-assets.itch.io/dead-air-postcards?utm_source=github&utm_medium=readme&utm_campaign=chapter_receipts)
