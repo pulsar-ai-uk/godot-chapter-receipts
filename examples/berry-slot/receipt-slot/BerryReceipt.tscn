@@ -1,0 +1,208 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="berry_receipt.gd" id="1"]
+[ext_resource type="Script" path="res://addons/chapter_receipts/receipt_book.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/slot-square.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/slot-selected.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/slot-focus.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/item-berries.png" id="6"]
+
+[sub_resource type="SystemFont" id="Heading"]
+font_names = PackedStringArray("Georgia", "Noto Serif", "DejaVu Serif", "serif")
+
+[sub_resource type="StyleBoxFlat" id="PageBox"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.96, 0.93, 0.84, 1)
+border_width_top = 3
+border_color = Color(0.72, 0.58, 0.34, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonBox"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.23, 0.33, 0.25, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="HoverBox"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.35, 0.42, 0.27, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="DisabledBox"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.84, 0.83, 0.76, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="FocusBox"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.74, 0.34, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="Theme" id="Theme"]
+default_font_size = 15
+Label/colors/font_color = Color(0.19, 0.26, 0.19, 1)
+Button/colors/font_color = Color(1, 0.98, 0.89, 1)
+Button/colors/font_disabled_color = Color(0.32, 0.34, 0.30, 1)
+Button/styles/normal = SubResource("ButtonBox")
+Button/styles/hover = SubResource("HoverBox")
+Button/styles/pressed = SubResource("HoverBox")
+Button/styles/disabled = SubResource("DisabledBox")
+Button/styles/focus = SubResource("FocusBox")
+
+[node name="BerryReceipt" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14, 0.21, 0.17, 1)
+theme = SubResource("Theme")
+script = ExtResource("1")
+
+[node name="Book" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2")
+
+[node name="Frame" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Page" type="PanelContainer" parent="Frame"]
+unique_name_in_owner = true
+theme_override_styles/panel = SubResource("PageBox")
+
+[node name="Stack" type="VBoxContainer" parent="Frame/Page"]
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Frame/Page/Stack"]
+theme_override_fonts/font = SubResource("Heading")
+theme_override_font_sizes/font_size = 29
+text = "The orchard ledger"
+
+[node name="EntryRow" type="HBoxContainer" parent="Frame/Page/Stack"]
+theme_override_constants/separation = 8
+
+[node name="Slot" type="TextureButton" parent="Frame/Page/Stack/EntryRow"]
+unique_name_in_owner = true
+size_flags_vertical = 4
+tooltip_text = "Select the berry slot"
+toggle_mode = true
+texture_normal = ExtResource("3")
+texture_pressed = ExtResource("4")
+texture_focused = ExtResource("5")
+
+[node name="Berries" type="TextureRect" parent="Frame/Page/Stack/EntryRow/Slot"]
+unique_name_in_owner = true
+visible = false
+offset_left = 28.0
+offset_top = 22.0
+offset_right = 84.0
+offset_bottom = 78.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="Frame/Page/Stack/EntryRow/Slot"]
+unique_name_in_owner = true
+offset_left = 53.0
+offset_top = 66.0
+offset_right = 92.0
+offset_bottom = 94.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 2
+text = "×0"
+
+[node name="Description" type="VBoxContainer" parent="Frame/Page/Stack/EntryRow"]
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Item" type="Label" parent="Frame/Page/Stack/EntryRow/Description"]
+theme_override_fonts/font = SubResource("Heading")
+theme_override_font_sizes/font_size = 21
+text = "Wild berry"
+
+[node name="Entry" type="Label" parent="Frame/Page/Stack/EntryRow/Description"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "Gate reward unclaimed"
+
+[node name="Status" type="Label" parent="Frame/Page/Stack/EntryRow/Description"]
+unique_name_in_owner = true
+autowrap_mode = 3
+text = "Finish the chapter to pick one berry."
+
+[node name="Actions" type="HBoxContainer" parent="Frame/Page/Stack"]
+theme_override_constants/separation = 5
+
+[node name="Complete" type="Button" parent="Frame/Page/Stack/Actions"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 34)
+text = "Finish chapter"
+
+[node name="Spend" type="Button" parent="Frame/Page/Stack/Actions"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 34)
+text = "Use berry"
+
+[node name="Checkpoint" type="HBoxContainer" parent="Frame/Page/Stack"]
+theme_override_constants/separation = 5
+
+[node name="Save" type="Button" parent="Frame/Page/Stack/Checkpoint"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 30)
+text = "Save"
+tooltip_text = "Save the ledger and its berry count"
+
+[node name="Load" type="Button" parent="Frame/Page/Stack/Checkpoint"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 30)
+text = "Load"
+tooltip_text = "Load the saved ledger and berry count"
+
+[node name="Reset" type="Button" parent="Frame/Page/Stack/Checkpoint"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 30)
+text = "Reset demo"
+tooltip_text = "Clear this example and its saved page"

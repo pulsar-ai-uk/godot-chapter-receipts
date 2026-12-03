@@ -12,6 +12,8 @@ Clone the repository or extract the [standalone demo ZIP](https://github.com/pul
 2. Choose **Unlock gate**, then **Save checkpoint**. Stop the running game and start it again.
 3. Choose **Load checkpoint**. The gate opens with an empty inventory. Complete the dispatch desk, then revisit the archive. Both desks now have receipts. Neither can issue another copy of the spent key.
 
+To see the same rule in an open inventory, [collect a berry, spend it and reload the empty slot](examples/berry-slot/README.md). The example uses a free Godot inventory slot with separate frame, icon and quantity layers.
+
 The example writes `user://chapter_receipts_example_v1.json` only when you choose **Save checkpoint**. A fresh run starts empty until you explicitly load it. Saving again replaces that example file. An unreadable or inconsistent checkpoint leaves the running game intact.
 
 ![The restored departure gate is open. Both desks have receipts, the route key is spent, and loading granted no extra item.](demo-screenshot.png)
