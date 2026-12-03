@@ -26,6 +26,8 @@ The example chapter’s `completed` signal carries two arguments, a stable chapt
 
 `item_granted(item_id)` fires once per named item. `chapter_recorded(chapter_id, item_id)` fires once per chapter. Connect inventory increments to `item_granted`. The book models unique keys and unlocks. Use a separate item ID for rewards that should each count independently.
 
+For a chapter that sends a different number of arguments, [connect a theatre, glass puzzle or radio signal](addons/chapter_receipts/SCENE-SIGNALS.md). Each example uses the emitted values from its scene.
+
 Save `snapshot()` with your host’s game state and pass the decoded dictionary back to `restore`. Loading a valid save restores the book silently. Invalid data preserves the current state. Save the receipt book and any real inventory together. File I/O, automatic disk persistence, rollback and multiplayer replication belong to your host game.
 
 MIT licensed. Pulsar Assets used OpenAI Codex to write and test the code and documentation. The demo uses only Godot’s standard controls. There is no artwork or runtime dependency from a commercial pack in this release.
