@@ -2,6 +2,8 @@
 
 A player can revisit a chapter and trigger its completion signal again. This small GDScript component records each chapter once and grants each **named item** once across chapters. Two different chapters can both finish and still yield a single route key.
 
+Try it in a painted harbour in [Give the player one ferry ticket](examples/pier-four/README.md). Watch the boat make two crossings and the ledger issue one ticket. The scene and the code are free.
+
 Clone the repository or extract the [standalone demo ZIP](https://github.com/pulsar-ai-uk/godot-chapter-receipts/releases/download/v1.1.0/chapter-receipts-demo-1.1.zip). Import the folder containing `project.godot` into Godot 4.5 and press **F5**. To use the [add-on ZIP](https://github.com/pulsar-ai-uk/godot-chapter-receipts/releases/download/v1.1.0/chapter-receipts-addon-1.1.zip), copy `addons/chapter_receipts/` into your game and run `example/demo.tscn` with **F6**. The node works without an autoload or editor plug-in.
 
 ## Try the spent key

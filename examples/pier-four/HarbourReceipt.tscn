@@ -1,0 +1,157 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://harbour.tscn" id="1_harbour"]
+[ext_resource type="Script" path="res://addons/chapter_receipts/receipt_book.gd" id="2_receipts"]
+
+[sub_resource type="GDScript" id="Script_host"]
+script/source = "extends Node
+
+var crossings := 0
+var tickets := 0
+
+@onready var action: Button = $Overlay/Ledger/Margin/Row/Action
+@onready var counts: Label = $Overlay/Ledger/Margin/Row/Reading/Counts
+
+
+func _ready() -> void:
+    action.grab_focus()
+
+
+func _start_crossing() -> void:
+    if $Harbour.playing:
+        return
+    action.disabled = true
+    action.text = \"Crossing…\"
+    $Harbour.replay()
+
+
+func _finish_crossing() -> void:
+    crossings += 1
+    $ReceiptBook.record(&\"pier_four\", &\"ferry_ticket\")
+    var crossing_word := \"crossing\" if crossings == 1 else \"crossings\"
+    var ticket_word := \"ticket\" if tickets == 1 else \"tickets\"
+    counts.text = \"%d %s  ·  %d %s\" % [crossings, crossing_word, tickets, ticket_word]
+    action.text = \"Replay crossing\"
+    action.disabled = false
+    action.grab_focus()
+
+
+func _grant_item(item_id: StringName) -> void:
+    if item_id == &\"ferry_ticket\":
+        tickets += 1
+"
+
+[sub_resource type="StyleBoxFlat" id="Style_ledger"]
+bg_color = Color(0.0588, 0.1216, 0.1451, 0.98)
+border_width_top = 2
+border_color = Color(0.750, 0.655, 0.420, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_button"]
+bg_color = Color(0.945, 0.827, 0.592, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[sub_resource type="StyleBoxFlat" id="Style_hover"]
+bg_color = Color(1, 0.919, 0.729, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[sub_resource type="StyleBoxFlat" id="Style_sailing"]
+bg_color = Color(0.125, 0.223, 0.247, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[sub_resource type="StyleBoxFlat" id="Style_focus"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.997, 0.969, 0.866, 1)
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+[node name="HarbourReceipt" type="Node"]
+script = SubResource("Script_host")
+
+[node name="Harbour" parent="." instance=ExtResource("1_harbour")]
+autoplay = false
+local_shortcuts = false
+inspect_after_finish = false
+
+[node name="ReceiptBook" type="Node" parent="."]
+script = ExtResource("2_receipts")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Ledger" type="PanelContainer" parent="Overlay"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_ledger")
+
+[node name="Margin" type="MarginContainer" parent="Overlay/Ledger"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 12
+
+[node name="Row" type="HBoxContainer" parent="Overlay/Ledger/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Reading" type="VBoxContainer" parent="Overlay/Ledger/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="LedgerName" type="Label" parent="Overlay/Ledger/Margin/Row/Reading"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.824, 0.773, 0.627, 1)
+theme_override_font_sizes/font_size = 20
+text = "Pier Four ferry ledger"
+
+[node name="Counts" type="Label" parent="Overlay/Ledger/Margin/Row/Reading"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.992, 0.965, 0.878, 1)
+theme_override_font_sizes/font_size = 38
+text = "0 crossings  ·  0 tickets"
+
+[node name="Action" type="Button" parent="Overlay/Ledger/Margin/Row"]
+custom_minimum_size = Vector2(274, 68)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.071, 0.145, 0.153, 1)
+theme_override_colors/font_hover_color = Color(0.071, 0.145, 0.153, 1)
+theme_override_colors/font_pressed_color = Color(0.071, 0.145, 0.153, 1)
+theme_override_colors/font_focus_color = Color(0.071, 0.145, 0.153, 1)
+theme_override_colors/font_disabled_color = Color(0.895, 0.927, 0.891, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("Style_button")
+theme_override_styles/focus = SubResource("Style_focus")
+theme_override_styles/hover = SubResource("Style_hover")
+theme_override_styles/pressed = SubResource("Style_hover")
+theme_override_styles/disabled = SubResource("Style_sailing")
+text = "Start crossing"
+
+[connection signal="shot_finished" from="Harbour" to="." method="_finish_crossing"]
+[connection signal="item_granted" from="ReceiptBook" to="." method="_grant_item"]
+[connection signal="pressed" from="Overlay/Ledger/Margin/Row/Action" to="." method="_start_crossing"]
