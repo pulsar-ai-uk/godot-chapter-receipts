@@ -40,7 +40,7 @@ For a chapter that sends a different number of arguments, [connect a theatre, gl
 
 Save `snapshot()` with your host’s game state and pass the decoded dictionary back to `restore`. Loading a valid save restores the book silently. Invalid data preserves the current state. Save the receipt book and any real inventory together. The example host saves the book, inventory and gate together. The reusable node leaves the save file format and persistence to your game.
 
-MIT licensed. Pulsar Assets used OpenAI Codex to write and test the code and documentation. The demo uses only Godot’s standard controls. There is no artwork or runtime dependency from a commercial pack in this release.
+MIT licensed. Pulsar Assets used OpenAI Codex to write and test the code and documentation. The standalone demo uses Godot’s standard controls. Both release ZIPs work with Godot alone. The optional ferry tutorial uses the separately downloadable harbour scene.
 
 ## Play the scenes
 

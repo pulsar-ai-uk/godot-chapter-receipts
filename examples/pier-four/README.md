@@ -1,6 +1,6 @@
 # Give the player one ferry ticket
 
-A cutter passes the lighthouse at the end of an eight-second Godot scene. The first crossing earns a ferry ticket. Play the shot again and the player has watched two crossings, but still owns one ticket.
+A red-sailed cutter emerges from behind a tide gauge in an eight-second Godot scene. The first crossing earns a ferry ticket. Play the shot again and the player has watched two crossings, but still owns one ticket.
 
 ![The cutter crosses the harbour twice. The crossing counter reaches two while the ferry ticket count stays at one.](two-crossings.webp)
 
